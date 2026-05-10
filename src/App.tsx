@@ -16,6 +16,7 @@ const contact = {
 const navItems = [
   { id: 'home', label: 'Home', type: 'section' },
   { id: 'impact', label: 'Impact', type: 'section' },
+  { id: 'workflow', label: 'Workflow', type: 'section' },
   { id: 'experience', label: 'Experience', type: 'section' },
   { id: 'platforms', label: 'Platforms', type: 'section' },
   { id: 'projects', label: 'Projects', type: 'section' },
@@ -35,6 +36,39 @@ const impactHighlights = [
   'Designed spec-driven AI release models with branching, environments and traceability controls, improving requirement-to-production visibility by 60%.',
   'Built self-service automation with PowerShell, Azure CLI, REST APIs and runbooks, reducing manual DevOps operations by 40%.',
   'Implemented observability through New Relic, Azure Monitor, Splunk and dashboards, reducing production triage time by 35%.',
+];
+
+const deliveryWorkflow = [
+  {
+    stage: '01',
+    title: 'Plan',
+    summary: 'Convert requirements into scoped work items, ownership, branch strategy and release risk notes.',
+    checks: ['Acceptance criteria', 'Environment map', 'Rollback path'],
+  },
+  {
+    stage: '02',
+    title: 'Build',
+    summary: 'Standardize repository structure, reusable workflow templates, secrets, runners and build artifacts.',
+    checks: ['GitHub Actions', 'Azure DevOps YAML', 'Artifact versioning'],
+  },
+  {
+    stage: '03',
+    title: 'Validate',
+    summary: 'Run quality gates, dependency checks, security scans and environment-specific approvals before promotion.',
+    checks: ['SonarQube', 'Checkmarx', 'Manual approvals'],
+  },
+  {
+    stage: '04',
+    title: 'Release',
+    summary: 'Promote through staging and production using controlled deployments, traceability and change evidence.',
+    checks: ['Deployment slots', 'Release notes', 'Audit trail'],
+  },
+  {
+    stage: '05',
+    title: 'Operate',
+    summary: 'Close the loop with telemetry, alert tuning, cost governance and post-release reliability signals.',
+    checks: ['New Relic', 'Azure Monitor', 'FinOps review'],
+  },
 ];
 
 const experiences = [
@@ -274,6 +308,27 @@ const App: React.FC = () => {
                 <article key={highlight} className="impact-card">
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <p>{highlight}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section id="workflow" className="section-band alt-band">
+            <div className="section-heading">
+              <p className="eyebrow">Delivery workflow</p>
+              <h2>A practical CI/CD operating model from plan to production.</h2>
+            </div>
+            <div className="workflow-rail" aria-label="CI/CD delivery workflow">
+              {deliveryWorkflow.map((step) => (
+                <article key={step.stage} className="workflow-card">
+                  <span className="workflow-stage">{step.stage}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.summary}</p>
+                  <div className="tag-row">
+                    {step.checks.map((check) => (
+                      <span key={check}>{check}</span>
+                    ))}
+                  </div>
                 </article>
               ))}
             </div>

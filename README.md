@@ -82,7 +82,7 @@ Feel free to customise the components in `src/components` to suit your style.  T
 ## Notes
 
 - This project is intended to be a static site; no backend server is included.
-- There is no integration with Azure DevOps for task tracking.  Tasks and user stories live in the repository as Markdown files (see `tasks.md`).
+- There is no integration with Azure DevOps for task tracking.  Keep tasks and user stories in repository Markdown files if you want lightweight planning next to the code.
 - Automated tests are not provided; you should manually verify that the site meets your requirements.
 
 ---
