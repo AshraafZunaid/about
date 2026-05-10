@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import profilePhoto from './data/images/Ashraaf.jpg';
+import { projects } from './data/projects';
 
 const contact = {
   name: 'Ashraaf Zunaid Mohammad',
@@ -71,6 +72,39 @@ const deliveryWorkflow = [
   },
 ];
 
+const azureWorkflow = [
+  {
+    stage: '01',
+    title: 'Landing Zone',
+    summary: 'Prepare the Azure foundation with subscriptions, resource groups, naming, RBAC, policy and network boundaries.',
+    checks: ['Azure Policy', 'RBAC model', 'VNet design'],
+  },
+  {
+    stage: '02',
+    title: 'Provision',
+    summary: 'Deploy Container Apps dependencies with repeatable infrastructure, managed identities, secrets and environment configuration.',
+    checks: ['Bicep / Terraform', 'Key Vault', 'Managed identity'],
+  },
+  {
+    stage: '03',
+    title: 'Release',
+    summary: 'Promote container revisions through controlled CI/CD with image scanning, approvals, traffic splitting and rollback readiness.',
+    checks: ['ACR', 'GitHub Actions', 'Revision strategy'],
+  },
+  {
+    stage: '04',
+    title: 'Observe',
+    summary: 'Instrument application and platform signals so SRE teams can detect regressions, latency, failed jobs and dependency issues.',
+    checks: ['Log Analytics', 'Azure Monitor', 'KQL alerts'],
+  },
+  {
+    stage: '05',
+    title: 'Optimize',
+    summary: 'Tune scale rules, cost controls, reliability targets and self-healing automation after production usage patterns are visible.',
+    checks: ['KEDA scaling', 'FinOps review', 'Runbook actions'],
+  },
+];
+
 const experiences = [
   {
     period: 'Apr 2025 - Present',
@@ -78,7 +112,7 @@ const experiences = [
     company: 'SenecaGlobal',
     summary:
       'Leading CI/CD modernization, GitHub migration, MCP server enablement, Azure administration, observability and release governance for AI-assisted delivery models.',
-    points: ['15+ application teams', '80% quality gate adoption', '18% avoidable Azure waste reduction'],
+    points: ['15+ application teams', '80% quality gate adoption', '28% avoidable Azure waste reduction'],
   },
   {
     period: 'Nov 2020 - Mar 2025',
@@ -125,7 +159,7 @@ const experiences = [
 const capabilityGroups = [
   {
     name: 'Cloud Platform',
-    items: ['Microsoft Azure', 'AKS', 'Container Apps', 'App Services', 'Functions', 'RBAC', 'Azure Policy', 'Log Analytics'],
+    items: ['Microsoft Azure', 'AKS', 'Container Apps', 'App Services', 'Functions', 'RBAC', 'Azure Policy', 'Azure Automation', 'Log Analytics'],
   },
   {
     name: 'Delivery Systems',
@@ -133,7 +167,7 @@ const capabilityGroups = [
   },
   {
     name: 'Automation',
-    items: ['Terraform', 'Bicep', 'ARM', 'Azure CLI', 'PowerShell', 'Python', 'REST APIs', 'Runbooks'],
+    items: ['Bicep', 'ARM', 'Terraform', 'Azure CLI', 'PowerShell', 'Python', 'REST APIs', 'Runbooks'],
   },
   {
     name: 'Quality & Security',
@@ -149,45 +183,6 @@ const capabilityGroups = [
   },
 ];
 
-const projects = [
-  {
-    name: 'AI-assisted Release Governance',
-    category: 'Platform Engineering',
-    outcome: 'Created branching, promotion and governance patterns for spec-driven AI development so teams can trace requirement, implementation, validation and release.',
-    stack: ['GitHub', 'Azure DevOps', 'MCP', 'YAML', 'Policy'],
-  },
-  {
-    name: 'Azure DevOps to GitHub Migration Factory',
-    category: 'CI/CD Modernization',
-    outcome: 'Designed repository structure, Actions runner strategy, branch protections, secrets management and onboarding patterns for 15+ teams.',
-    stack: ['GitHub Actions', 'Azure', 'Runners', 'Secrets', 'Templates'],
-  },
-  {
-    name: 'Enterprise Azure FinOps Automation',
-    category: 'Cloud Governance',
-    outcome: 'Reduced avoidable cloud waste with tagging standards, cleanup workflows, finance reporting and one-click optimization automations.',
-    stack: ['Azure', 'PowerShell', 'Power BI', 'Azure CLI', 'Runbooks'],
-  },
-  {
-    name: 'Quality Gate Operating Model',
-    category: 'Secure Delivery',
-    outcome: 'Administered SonarQube projects, quality profiles, Checkmarx integrations and policy adoption across active repositories.',
-    stack: ['SonarQube', 'Checkmarx', 'CI/CD', 'Quality Gates'],
-  },
-  {
-    name: 'Production Observability System',
-    category: 'SRE',
-    outcome: 'Implemented New Relic browser monitoring, telemetry, release dashboards and alerting practices that reduced production issue triage time.',
-    stack: ['New Relic', 'Azure Monitor', 'Splunk', 'KQL'],
-  },
-  {
-    name: 'Self-healing Infrastructure Automation',
-    category: 'Operations',
-    outcome: 'Built SCCM, VM and application health automations that detect issues, diagnose causes and remediate failures with minimal manual intervention.',
-    stack: ['SCCM', 'SCOM', 'PowerShell', 'REST APIs'],
-  },
-];
-
 const certifications = [
   'Microsoft Certified Azure Fundamentals - AZ-900',
   'Microsoft Certified Azure Architect Technologies - AZ-303',
@@ -195,9 +190,9 @@ const certifications = [
 ];
 
 const App: React.FC = () => {
-  const [activeProject, setActiveProject] = useState(projects[0].name);
+  const [activeProject, setActiveProject] = useState(projects[0].id);
   const selectedProject = useMemo(
-    () => projects.find((project) => project.name === activeProject) ?? projects[0],
+    () => projects.find((project) => project.id === activeProject) ?? projects[0],
     [activeProject],
   );
   const scrollToSection = (id: string) => {
@@ -293,6 +288,8 @@ const App: React.FC = () => {
                   <span>Azure Governance</span>
                   <span>MCP Enablement</span>
                   <span>Production SRE</span>
+                  <span>DevOps</span>
+                  <span>FinOps</span>
                 </div>
               </aside>
             </div>
@@ -316,21 +313,49 @@ const App: React.FC = () => {
           <section id="workflow" className="section-band alt-band">
             <div className="section-heading">
               <p className="eyebrow">Delivery workflow</p>
-              <h2>A practical CI/CD operating model from plan to production.</h2>
+              <h2>DevOps delivery and Azure platform operations in two practical tracks.</h2>
             </div>
-            <div className="workflow-rail" aria-label="CI/CD delivery workflow">
-              {deliveryWorkflow.map((step) => (
-                <article key={step.stage} className="workflow-card">
-                  <span className="workflow-stage">{step.stage}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.summary}</p>
-                  <div className="tag-row">
-                    {step.checks.map((check) => (
-                      <span key={check}>{check}</span>
-                    ))}
-                  </div>
-                </article>
-              ))}
+            <div className="workflow-stack">
+              <div className="workflow-track">
+                <div className="workflow-track-heading">
+                  <p className="eyebrow">CI/CD operating model</p>
+                  <h3>From plan to production</h3>
+                </div>
+                <div className="workflow-rail" aria-label="CI/CD delivery workflow">
+                  {deliveryWorkflow.map((step) => (
+                    <article key={step.stage} className="workflow-card">
+                      <span className="workflow-stage">{step.stage}</span>
+                      <h3>{step.title}</h3>
+                      <p>{step.summary}</p>
+                      <div className="tag-row">
+                        {step.checks.map((check) => (
+                          <span key={check}>{check}</span>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <div className="workflow-track">
+                <div className="workflow-track-heading">
+                  <p className="eyebrow">Azure landing zone</p>
+                  <h3>Container Apps deployment and SRE readiness</h3>
+                </div>
+                <div className="workflow-rail" aria-label="Azure landing zone and container apps workflow">
+                  {azureWorkflow.map((step) => (
+                    <article key={step.stage} className="workflow-card">
+                      <span className="workflow-stage">{step.stage}</span>
+                      <h3>{step.title}</h3>
+                      <p>{step.summary}</p>
+                      <div className="tag-row">
+                        {step.checks.map((check) => (
+                          <span key={check}>{check}</span>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
 
@@ -380,32 +405,47 @@ const App: React.FC = () => {
           <section id="projects" className="section-band alt-band">
             <div className="section-heading">
               <p className="eyebrow">Selected systems</p>
-              <h2>Real portfolio work, shaped from your resume.</h2>
+              <h2>Real portfolio work, shaped from my projects.</h2>
             </div>
             <div className="project-console">
               <div className="project-list" role="tablist" aria-label="Selected project list">
                 {projects.map((project) => (
                   <button
-                    key={project.name}
+                    key={project.id}
                     type="button"
                     role="tab"
-                    aria-selected={activeProject === project.name}
-                    onClick={() => setActiveProject(project.name)}
+                    aria-selected={activeProject === project.id}
+                    onClick={() => setActiveProject(project.id)}
                   >
                     <span>{project.category}</span>
-                    {project.name}
+                    {project.title}
                   </button>
                 ))}
               </div>
               <article className="project-detail">
                 <p className="eyebrow">{selectedProject.category}</p>
-                <h3>{selectedProject.name}</h3>
-                <p>{selectedProject.outcome}</p>
+                <h3>{selectedProject.title}</h3>
+                <p>{selectedProject.description}</p>
                 <div className="tag-row">
-                  {selectedProject.stack.map((item) => (
+                  {selectedProject.tags.map((item) => (
                     <span key={item}>{item}</span>
                   ))}
                 </div>
+                {selectedProject.cases && (
+                  <div className="case-grid">
+                    {selectedProject.cases.map((projectCase) => (
+                      <section key={projectCase.title} className="case-panel">
+                        <h4>{projectCase.title}</h4>
+                        <p>{projectCase.description}</p>
+                        <div className="tag-row">
+                          {projectCase.tags.map((item) => (
+                            <span key={item}>{item}</span>
+                          ))}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                )}
               </article>
             </div>
           </section>
