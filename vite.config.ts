@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 // The `base` option will be overridden in CI for GitHub Pages if necessary.
 export default defineConfig({
   plugins: [react()],
-  base: '/',
+  base: '/about/',
   resolve: {
     alias: {
       '@components': new URL('./src/components', import.meta.url).pathname,
