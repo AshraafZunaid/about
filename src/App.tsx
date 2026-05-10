@@ -203,7 +203,7 @@ const App: React.FC = () => {
     <div className="min-h-screen bg-[#06070a] text-zinc-100 selection:bg-cyan-300 selection:text-zinc-950">
       <div className="site-shell">
         <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-[#06070a]/88 backdrop-blur-xl">
-          <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <nav className="portfolio-container flex h-16 items-center justify-between">
             <button type="button" onClick={() => scrollToSection('home')} className="brand-button">
               <span className="brand-mark">AZ</span>
               <span className="hidden sm:inline">{contact.name}</span>
@@ -229,7 +229,7 @@ const App: React.FC = () => {
 
         <main>
           <section id="home" className="hero-section">
-            <div className="mx-auto grid min-h-screen max-w-7xl items-center gap-10 px-4 pb-16 pt-28 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8">
+            <div className="portfolio-container grid min-h-screen items-center gap-10 pb-16 pt-28 lg:grid-cols-[1.08fr_0.92fr]">
               <div>
                 <p className="eyebrow">Available for platform architecture, SRE and DevOps transformation</p>
                 <h1 className="mt-5 max-w-4xl text-5xl font-black leading-[0.98] text-white sm:text-6xl lg:text-7xl">
